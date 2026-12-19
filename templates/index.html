@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nova AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <h1>Nova AI 🤖</h1>
+
+    <div class="chat-box" id="chat-box">
+
+        {% for chat in chat_history %}
+
+            <div class="message user-container">
+                <div class="user-message">
+                    {{ chat.user }}
+                </div>
+            </div>
+
+            <div class="message bot-container">
+                <div class="bot-message">
+                    {{ chat.bot | safe }}
+                </div>
+            </div>
+
+        {% endfor %}
+
+        <!-- Typing Indicator -->
+        <div class="typing" id="typing-indicator">
+            Nova is typing...
+        </div>
+
+    </div>
+
+    <form method="POST" id="chat-form">
+
+        <input 
+            type="text" 
+            name="message" 
+            id="message-input"
+            placeholder="Type a message..." 
+            required
+        >
+
+        <button type="submit" id="send-button">
+            Send
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+
+    // Auto scroll
+    const chatBox = document.getElementById("chat-box");
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    // Typing animation
+    const form = document.getElementById("chat-form");
+    const typingIndicator = document.getElementById("typing-indicator");
+    const sendButton = document.getElementById("send-button");
+
+    typingIndicator.style.display = "none";
+
+    form.addEventListener("submit", () => {
+
+        typingIndicator.style.display = "block";
+
+        sendButton.disabled = true;
+        sendButton.innerText = "Thinking...";
+
+    });
+
+</script>
+
+</body>
+</html>
